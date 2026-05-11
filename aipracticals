@@ -1,0 +1,673 @@
+Theory
+What is DFS?
+
+Depth First Search (DFS) is a graph traversal algorithm used to visit all vertices of a graph.
+
+It starts from one node and explores as far as possible along each branch before backtracking.
+
+DFS uses:
+
+Stack data structure internally
+Or Recursion
+Applications of DFS
+Graph traversal
+Finding connected components
+Path finding
+Cycle detection
+Topological sorting
+Maze solving
+Advantages
+Simple and easy to implement
+Uses less memory compared to BFS
+Useful for deep graphs
+Helps in backtracking problems
+Disadvantages
+May go deep into unnecessary paths
+Does not always give shortest path
+Recursive DFS may cause stack overflow for large graphs
+Algorithm
+DFS Algorithm
+Start from a vertex.
+Mark the vertex as visited.
+Print the vertex.
+Visit all unvisited adjacent vertices recursively.
+Repeat until all vertices are visited.
+Flowchart (Simple)
+        Start
+          |
+          v
+   Create Graph
+          |
+          v
+ Select Starting Node
+          |
+          v
+ Mark Node Visited
+          |
+          v
+ Print Node
+          |
+          v
+Any Unvisited Adjacent Node?
+       /      \
+     Yes       No
+      |         |
+      v         v
+ Visit Node   Backtrack
+      |         |
+      +----> End
+Simple Python Code
+# DFS using adjacency list
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+}
+
+visited = []
+queue = []
+
+def bfs(node):
+    visited.append(node)
+    queue.append(node)
+
+    while queue:
+        s = queue.pop(0)
+        print(s, end=" ")
+
+        for neighbour in graph[s]:
+            if neighbour not in visited:
+                visited.append(neighbour)
+                queue.append(neighbour)
+
+# Start BFS from A
+bfs('A')
+
+
+
+
+
+
+Aim
+
+To implement the Breadth First Search (BFS) algorithm using an undirected graph and search all vertices of the graph.
+
+Theory
+What is BFS?
+
+Breadth First Search (BFS) is a graph traversal algorithm used to visit all nodes (vertices) of a graph level by level.
+
+It first visits the starting node, then all its neighboring nodes, then neighbors of those neighbors, and so on.
+
+BFS uses a Queue (FIFO) data structure.
+
+Applications of BFS
+GPS Navigation
+Social Networks
+Finding shortest path
+Web Crawlers
+AI Search Problems
+Properties of BFS
+Traverses graph level by level
+Uses Queue
+Suitable for shortest path in unweighted graph
+Complete search algorithm
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D'],
+    'C': ['A'],
+    'D': ['B']
+}
+
+visited = []
+queue = ['A']
+
+while queue:
+    
+    node = queue.pop(0)
+    
+    if node not in visited:
+        print(node, end=" ")
+        visited.append(node)
+
+        for i in graph[node]:
+            queue.append(i)
+
+
+
+
+
+
+
+
+
+
+
+
+
+What is A* Algorithm?
+
+A* (A Star) is an informed search algorithm used to find the shortest path between start node and goal node.
+
+It uses:
+
+Actual cost → g(n)
+Heuristic cost → h(n)
+
+Formula:
+
+f(n)=g(n)+h(n)
+
+Where:
+
+g(n) = distance from start node
+h(n) = estimated distance to goal
+f(n) = total cost
+
+A* selects the path with minimum cost.
+
+Applications
+Games
+GPS Navigation
+Robotics
+Maze Solving
+Path Finding
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D'],
+    'C': ['D'],
+    'D': []
+}
+
+h = {
+    'A': 3,
+    'B': 2,
+    'C': 1,
+    'D': 0
+}
+
+start = 'A'
+
+print(start, end=" ")
+
+while start != 'D':
+    
+    next = graph[start][0]
+    
+    for i in graph[start]:
+        if h[i] < h[next]:
+            next = i
+
+    print(next, end=" ")
+    
+    start = next
+
+
+
+Start from source node.
+Check neighbor nodes.
+Select node with smallest heuristic value.
+Move to that node.
+Repeat until goal reached.
+Graph
+      A
+     / \
+    B   C
+     \ /
+      D
+
+
+
+
+
+
+
+What is Greedy Search Algorithm?
+Greedy Search Algorithm is a method used to solve problems by choosing the best possible option at each step.
+It does not think about future steps.
+It only selects the immediate best choice to reach the solution quickly.
+Greedy algorithms are simple, fast, and easy to implement.
+
+What is Selection Sort?
+Selection Sort is a sorting technique used to arrange elements in ascending order.
+It repeatedly finds the smallest element from the unsorted part of the array and places it in the correct position.
+The process continues until all elements are sorted.
+
+Why Selection Sort is Greedy?
+Selection Sort is called a greedy algorithm because at every step it selects the minimum element, which is the best immediate choice.
+It does not check future possibilities and directly chooses the smallest element available.
+Therefore, it follows the greedy approach.
+
+Example
+Initial Array:
+5 2 4 1
+Smallest element = 1
+After swapping:
+1 2 4 5
+
+Advantages
+
+
+Easy to understand.
+
+
+Simple implementation.
+
+
+Less memory usage.
+
+
+
+Disadvantages
+
+
+Slow for large datasets.
+
+
+Performs many comparisons.
+
+
+
+Time Complexity
+O(n2)
+
+
+a = [5, 2, 4, 1]
+
+for i in range(len(a)):
+
+    min = i
+
+    for j in range(i+1, len(a)):
+
+        if a[j] < a[min]:
+            min = j
+
+    a[i], a[min] = a[min], a[i]
+
+print(a)
+
+
+
+
+
+
+
+im
+
+To develop a simple chatbot for customer interaction using Python.
+
+Theory
+What is a Chatbot?
+
+A chatbot is a computer program that communicates with users by answering their questions automatically. It works like a virtual assistant and helps customers solve basic problems without human support.
+
+Chatbots are widely used in:
+
+Banking
+Shopping websites
+Customer support
+Food delivery apps
+Hospital appointment systems
+What is Customer Interaction?
+
+Customer interaction means communication between a company and its customers.
+A chatbot improves customer interaction by:
+
+Giving quick replies
+Working 24×7
+Reducing human workload
+Providing instant support
+About This Chatbot
+
+This project is a simple customer support chatbot.
+It takes user input and gives replies based on keywords entered by the user.
+
+The chatbot can answer:
+
+Payment issues
+Order tracking
+Refund requests
+Exit command
+Working of Chatbot
+User enters a message.
+Program checks the message using if-elif conditions.
+If the keyword matches:
+Appropriate response is shown.
+Otherwise:
+Default message is displayed.
+Algorithm
+Start the program.
+Display welcome message.
+Take input from user.
+Check user query using conditions.
+Display proper response.
+Repeat until user types exit.
+Stop program.
+Simple Python Code
+print("Welcome to Customer Support Chatbot")
+
+while True:
+
+    user = input("Enter your problem: ")
+
+    if user == "payment":
+        print("Payment issue support")
+
+    elif user == "order":
+        print("Order tracking support")
+
+    elif user == "refund":
+        print("Refund request support")
+
+    elif user == "exit":
+        print("Thank You")
+        break
+
+    else:
+        print("Please contact customer care")
+Explanation of Code
+print("Welcome to Customer Support Chatbot")
+
+Displays welcome message.
+
+while True:
+
+Runs the chatbot continuously.
+
+input()
+
+Takes message from user.
+
+if user == "payment"
+
+Checks whether user entered "payment".
+
+elif
+
+Checks other conditions like order and refund.
+
+break
+
+Stops the chatbot when user enters exit.
+
+else
+
+Displays default response if input does not match.
+
+
+
+
+
+
+Constraint Satisfaction Problem (CSP)
+
+A Constraint Satisfaction Problem is a problem in which:
+
+Variables are given
+Each variable has possible values
+Some constraints or rules must be satisfied
+
+The main goal of CSP is to find a valid solution that satisfies all constraints.
+
+In graph coloring:
+
+Vertices are variables
+Colors are values
+Adjacent vertices should not have same color
+Graph Coloring Problem
+
+Graph Coloring is a famous problem in Artificial Intelligence and Graph Theory.
+
+In this problem:
+
+A graph contains vertices (nodes) and edges (connections)
+Different colors are assigned to vertices
+No two connected vertices should have the same color
+
+The minimum number of colors required to color a graph is called the Chromatic Number.
+
+Example of Graph Coloring
+    A
+   / \
+  B---C
+
+Possible coloring:
+
+A = Red
+B = Green
+C = Blue
+
+Adjacent nodes have different colors.
+
+Need of Graph Coloring
+
+Graph coloring is used to solve many real-life problems such as:
+
+Map coloring
+Exam timetable scheduling
+Mobile network frequency assignment
+Register allocation in compilers
+Traffic light scheduling
+Backtracking Technique
+
+Backtracking is a searching technique used to solve CSP problems.
+
+It works by:
+
+Choosing a possible solution
+Checking whether it is valid
+If invalid, returning back
+Trying another solution
+
+This method is also called:
+
+Trial and Error Method
+
+Backtracking helps in finding correct solutions systematically.
+
+Branch and Bound Technique
+
+Branch and Bound is an optimization and searching technique.
+
+It works in two parts:
+
+Branch
+
+The problem is divided into smaller subproblems.
+
+Bound
+
+Invalid or unnecessary solutions are rejected early.
+
+This reduces extra computation and improves efficiency.
+
+Working of Graph Coloring Algorithm
+Start from first vertex.
+Assign a color.
+Check neighboring vertices.
+If same color exists:
+Try another color.
+If no color is possible:
+Backtrack to previous vertex.
+Continue until all vertices are colored.
+Advantages
+Gives correct coloring solution
+Avoids invalid color combinations
+Useful for optimization problems
+Simple and easy to understand
+Limitations
+Slow for large graphs
+Requires more memory for complex graphs
+Time complexity increases with graph size
+Applications
+Map Coloring
+Timetable Scheduling
+Wireless Network Allocation
+Compiler Design
+Sudoku Solving
+Resource Allocation Problems
+Simple Python Program
+graph = {0:[1,2], 1:[0,2], 2:[0,1]}
+colors = ["Red","Green","Blue"]
+result = {}
+
+for node in graph:
+    for color in colors:
+        safe = True
+        for n in graph[node]:
+            if result.get(n) == color:
+                safe = False
+        if safe:
+            result[node] = color
+
+print(result)
+Explanation of Program
+Graph
+
+Stores connected nodes.
+
+Colors
+
+Contains available colors.
+
+Result
+
+Stores assigned colors.
+
+Outer Loop
+
+Selects each node.
+
+Inner Loop
+
+Checks each color.
+
+Safe Variable
+
+Checks whether color assignment is valid.
+
+Condition Check
+
+Ensures adjacent nodes do not have same color.
+
+
+
+
+
+
+o implement a solution for Constraint Satisfaction Problem using Backtracking and Branch and Bound technique for N-Queens Problem.
+
+Theory
+Introduction to N-Queens Problem
+
+The N-Queens problem is a famous Constraint Satisfaction Problem (CSP) in Artificial Intelligence.
+
+The objective of the problem is:
+
+To place N queens on an N × N chessboard
+Such that no two queens attack each other
+
+A queen can attack:
+
+Horizontally
+Vertically
+Diagonally
+
+Therefore:
+
+No two queens should be in same row
+No two queens should be in same column
+No two queens should be in same diagonal
+Constraint Satisfaction Problem (CSP)
+
+A Constraint Satisfaction Problem is a problem where:
+
+Variables are given
+Each variable has possible values
+Some constraints or rules must be satisfied
+
+In N-Queens Problem:
+
+Queens are variables
+Board positions are values
+Constraints are:
+Queens should not attack each other
+
+The main goal is to find a valid arrangement of queens.
+
+Backtracking Technique
+
+Backtracking is a searching technique used to solve CSP problems.
+
+It works using trial and error method.
+
+Steps:
+
+Place a queen on the board.
+Check whether the position is safe.
+If safe:
+Move to next row.
+If unsafe:
+Remove queen
+Try another position.
+
+Backtracking continues until all queens are placed correctly.
+
+Branch and Bound Technique
+
+Branch and Bound is an optimization technique used to reduce unnecessary searching.
+
+It works in two steps:
+
+Branch
+
+The problem is divided into smaller subproblems.
+
+Bound
+
+Invalid positions are rejected early to reduce computation.
+
+This improves efficiency and reduces searching time.
+
+Working of N-Queens Algorithm
+Start from first row.
+Place queen in a safe column.
+Check row, column, and diagonals.
+If position is safe:
+Move to next row.
+If no position is safe:
+Backtrack to previous row.
+Continue until all queens are placed.
+Advantages
+Gives correct solution
+Avoids invalid queen positions
+Useful for AI search problems
+Improves logical thinking
+Limitations
+Slow for large values of N
+Requires more computation
+Complexity increases as board size increases
+Applications
+Artificial Intelligence
+Puzzle Solving
+Scheduling Problems
+Resource Allocation
+Game Development
+Optimization Problems
+n = 4
+board = [1, 3, 0, 2]
+
+for i in range(n):
+    for j in range(n):
+        if board[i] == j:
+            print("Q", end=" ")
+        else:
+            print(".", end=" ")
+    print()
